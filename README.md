@@ -28,6 +28,24 @@ module to carry its own shim so that *if* it logs it does not reach for a
 shared dependency — not that every module must log. `RngKit`, `BuildIdKit`,
 `CrashKit` and `DebugLogKit` make the same call.
 
+## Install
+
+The repository is private, so whoever installs it needs access to
+`repo.billbert.co`.
+
+As a submodule, if you want `git pull` to bring updates:
+
+```bash
+git submodule add git@repo.billbert.co:yalt/DamageKit.git addons/DamageKit
+```
+
+Or copy the folder into `res://addons/DamageKit/`. There is no build step and no
+dependencies, so a plain copy works exactly as well and is easier to edit in
+place — which the porting caveats below assume you may want to.
+
+If you already committed the folder inline, `git rm -r --cached addons/DamageKit`
+first; `git submodule add` refuses a path that is already in the index.
+
 ## Setup
 
 There is no autoload. Copy/clone the folder to `res://addons/DamageKit/` and

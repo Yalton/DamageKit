@@ -28,6 +28,9 @@ public readonly record struct DamageOutcome(
 /// </summary>
 public static class DamageResolver
 {
+    // The first use of any kit type prints the liveness marker.
+    static DamageResolver() => KitLive.Announce();
+
     /// <summary>
     /// Apply one damage event. Mutates <paramref name="state"/> and appends to
     /// <paramref name="outcomes"/>, which is cleared first so the caller can reuse one list

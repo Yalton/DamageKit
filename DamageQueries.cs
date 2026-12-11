@@ -19,6 +19,9 @@ namespace DamageKit;
 /// </remarks>
 public static class DamageQueries
 {
+    // The first use of any kit type prints the liveness marker.
+    static DamageQueries() => KitLive.Announce();
+
     /// <summary>
     /// Explosion: per-part falloff damage plus a radial impulse. One event per (target, part),
     /// so a body with three parts in the blast takes three events.

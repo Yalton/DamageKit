@@ -9,6 +9,9 @@ namespace DamageKit;
 /// </summary>
 public static class HumanoidBodies
 {
+    // The first use of any kit type prints the liveness marker.
+    static HumanoidBodies() => KitLive.Announce();
+
     /// <summary>
     /// A six-part humanoid. The torso is the HP pool and the only unconditionally lethal
     /// part; the head is lethal too but takes double damage and has less HP. Limbs sever,

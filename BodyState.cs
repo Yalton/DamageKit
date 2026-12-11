@@ -18,6 +18,7 @@ public sealed class BodyState
 
     public BodyState(BodySpec spec)
     {
+        KitLive.Announce();
         _hp = new float[spec.Parts.Count];
         for (var i = 0; i < _hp.Length; i++) _hp[i] = spec.Parts[i].MaxHp;
     }

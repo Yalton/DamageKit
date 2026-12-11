@@ -28,6 +28,7 @@ public sealed class ImpactDamageCalculator
         Func<long> nowMs, float k = 0.04f, float minSpeed = 3f, float maxDamage = 80f,
         long cooldownMs = 500)
     {
+        KitLive.Announce();
         _nowMs = nowMs;
         _k = k;
         _minSpeed = minSpeed;

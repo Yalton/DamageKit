@@ -21,6 +21,7 @@ public sealed class PoiseTracker
 
     public PoiseTracker(float poise, long windowMs, Func<long> nowMs)
     {
+        KitLive.Announce();
         _poise = poise;
         _windowMs = windowMs;
         _nowMs = nowMs;

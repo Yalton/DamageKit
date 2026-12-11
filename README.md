@@ -22,34 +22,62 @@ touch Godot at all.
 | `DamageQueries.cs` | `Explode` / `Hitscan` / `MeleeSweep` against a hurtbox layer. |
 | `IDamageTarget.cs` | `IDamageTarget` seam and `DamageQuerySettings`. |
 | `HumanoidBodies.cs` | One worked six-part humanoid spec, for the demo and as a template. |
+| `KitLive.cs` | Prints the `[DamageKit] live` marker once per process. |
 
-No `Log.cs` ships with this module: nothing in it logs. The contract asks every
+No `Log.cs` ships with this module: its only output is the one-time liveness marker. The contract asks every
 module to carry its own shim so that *if* it logs it does not reach for a
 shared dependency — not that every module must log. `RngKit`, `BuildIdKit`,
 `CrashKit` and `DebugLogKit` make the same call.
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/DamageKit.git addons/DamageKit
+git submodule add git@repo.billbert.co:artifactory/DamageKit.git addons/DamageKit
 ```
 
-Or copy the folder into `res://addons/DamageKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+Submodule only: do not copy or edit the kit's files. If you already committed the
+folder inline, `git rm -r --cached addons/DamageKit` first; `git submodule add`
+refuses a path that is already in the index.
 
-If you already committed the folder inline, `git rm -r --cached addons/DamageKit`
-first; `git submodule add` refuses a path that is already in the index.
+## Wiring
+
+No autoload. Give each damageable body a spec and a state, and send every hit
+through `DamageResolver.Resolve`:
+
+```csharp
+using System.Collections.Generic;
+using Godot;
+using DamageKit;
+
+public partial class Enemy : Node3D
+{
+    private BodySpec _spec = null!;
+    private BodyState _state = null!;
+    private readonly List<DamageOutcome> _outcomes = new();
+
+    public override void _Ready()
+    {
+        _spec = HumanoidBodies.Grunt();   // first use prints "[DamageKit] live"
+        _spec.Validate();
+        _state = new BodyState(_spec);
+    }
+
+    public void TakeHit(long attackerPeer, float amount, PartId part, Vector3 at, Vector3 impulse)
+    {
+        DamageResolver.Resolve(_spec, _state,
+            new DamageEventData(attackerPeer, DamageType.Ballistic, amount, part, at, impulse), _outcomes);
+        foreach (var o in _outcomes)
+            if (o.Kind == OutcomeKind.Died) QueueFree();
+    }
+}
+```
+
+Running the game prints `[DamageKit] live` once, on the first use of any kit
+type.
 
 ## Setup
 
-There is no autoload. Copy/clone the folder to `res://addons/DamageKit/` and
-call into it.
+There is no autoload. Install the submodule (see Install) and call into it.
 
 For `DamageQueries` only, two things must line up with your project:
 

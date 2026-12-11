@@ -1,0 +1,21 @@
+name: DamageKit
+ecosystem: godot-csharp
+version: 0.1.0
+summary: "Per-body-part damage: part health, severing, death manner, poise and impact damage."
+replaces:
+  - "body part damage with headshots and limb multipliers"
+  - "severing limbs or gibbing when a part is destroyed"
+  - "choosing a death animation or ragdoll from the killing hit"
+  - "stagger or knockdown from accumulated poise damage"
+  - "raycasting a hitscan shot into per-part hurtboxes"
+install: "git submodule add git@repo.billbert.co:artifactory/DamageKit.git addons/DamageKit"
+setup: []
+entry:
+  - "DamageResolver.Resolve"
+  - "BodyState"
+  - "HumanoidBodies"
+  - "DamageQueries"
+liveness: "[DamageKit] live"
+docs: README.md
+example: README.md#wiring
+test: "godot --headless --path ../DamageKit.demo -- --smoke"
